@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WickedSongs</title>
+<style>
+body{background:#0a0508;color:#f3e9e9;font-family:system-ui,sans-serif;margin:0;padding:24px}
+h1{color:#e01b2f;letter-spacing:2px;margin:0 0 4px}
+.sub{color:#b08a8a;margin-bottom:24px}
+.song{background:#1a0d12;border:1px solid #4a1220;border-radius:12px;padding:16px;margin-bottom:14px}
+.title{font-size:18px;font-weight:600;margin-bottom:10px}
+audio{width:100%;margin-bottom:10px}
+button{background:#e01b2f;color:#fff;border:0;border-radius:8px;padding:10px 16px;font-size:15px;cursor:pointer}
+button:active{background:#a81224}
+</style></head><body>
+<h1>WICKEDSONGS</h1>
+<div class="sub">1WickedMoon songs. Copy a link and paste it in IMVU.</div>
+<div class="song"><div class="title">Answer the Battle Cry</div>
+<audio controls preload="none" src="Answer_the_Battle_Cry.mp3"></audio>
+<button onclick="copyLink(this,'Answer_the_Battle_Cry.mp3')">Copy IMVU link</button></div>
+<script>
+function copyLink(btn,file){
+  var link=location.origin+location.pathname.replace(/[^/]*$/,'')+file;
+  function done(){btn.textContent='Copied!';setTimeout(function(){btn.textContent='Copy IMVU link'},1600)}
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(link).then(done,function(){prompt('Copy this link:',link)});
+  }else{prompt('Copy this link:',link)}
+}
+</script>
+</body></html>
